@@ -8,7 +8,7 @@ const HomeScreen = () => {
 
   const navigation: any = useNavigation();
 
-      // TODO: 2. Show all of the images that are in your memories (try and do it with real-time)
+      // 2. Show all of the images that are in your memories (try and do it with real-time)
     const [memories, setMemories] = useState<any[]>([]);
 
     useEffect(() => {

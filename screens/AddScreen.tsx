@@ -35,7 +35,7 @@ const AddScreen = () => {
       }
       const imageUrl = await uploadImageToBucket(image, `memory-${title}-${Date.now()}.jpg`);
       console.log("Image uploaded to bucket:", imageUrl);
-      // TODO: 1. Save this imageUrl in Firestore with the title of the memory
+      // 1. Save this imageUrl in Firestore with the title of the memory
       await saveMemoryToFirestore(title, imageUrl);
       console.log("Memory saved to Firestore:", title, imageUrl);
       // Reset the form

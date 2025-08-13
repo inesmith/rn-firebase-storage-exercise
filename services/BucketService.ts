@@ -2,6 +2,12 @@ import { getDownloadURL, ref, uploadBytes } from "@firebase/storage";
 import { storage } from "../firebase";
 import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry";
 
+/**
+ * Upload a local image to Firebase Storage and return its download URL.
+ * @param imageUri file:// URI from ImagePicker
+ * @param imageName filename to write under images/
+ */
+
 // Upload Image to Buckets
 export const uploadImageToBucket = async (imageUri: string, imageName: string) => {
  
@@ -22,6 +28,10 @@ export const uploadImageToBucket = async (imageUri: string, imageName: string) =
         xhr.open('GET', imageUri, true);
         xhr.send(null);
     })
+
+  const contentType =
+    (blob as any)?.type ||
+    (imageName.toLowerCase().endsWith(".png") ? "image/png" : "image/jpeg");
 
     // trying upload the blob image to our storage reference
     const uploadResult = await uploadBytes(storageRef, blob);

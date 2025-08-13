@@ -1,16 +1,23 @@
 // services/MemoryService.ts
-import { addDoc, collection, onSnapshot, query } from "firebase/firestore";
+import { addDoc, collection, onSnapshot, query, serverTimestamp } from "firebase/firestore";
 import { db } from "../firebase";
+
+export interface MemoryDoc {
+  title: string;
+  imageUrl: string;
+  createdAt: any; // Firestore Timestamp
+}
 
 // Save a memory to Firestore
 export const saveMemoryToFirestore = async (title: string, imageUrl: string) => {
   try {
-    const docRef = await addDoc(collection(db, "memories"), {
-      title,
-      imageUrl,
-      createdAt: new Date()
-    });
-    return docRef.id;
+     const colRef = collection(db, "memories");
+  const docRef = await addDoc(colRef, {
+    title,
+    imageUrl,
+    createdAt: serverTimestamp(), // lets us order properly across clients
+  });
+  return docRef.id;
   } catch (error) {
     console.error("Error saving memory:", error);
     throw error;
